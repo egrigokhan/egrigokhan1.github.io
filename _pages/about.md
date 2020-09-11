@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 # About Me
-Hey, I'm Gökhan (pronounced *ghoek-hun*)! I completed my BS at Bilkent University Electric-Electronics Engineering Department with an ML/DL concentration and am currently a G1 student at Harvard University Department of Computer Science in [Prof. Todd Zickler's group](http://www.eecs.harvard.edu/~zickler/Main/HomePage).
+👋, I'm Gökhan (pronounced *ghoek-hun*)! I completed my BS at Bilkent University Electric-Electronics Engineering Department with an ML/DL concentration and am currently a G1 student at Harvard University Department of Computer Science in [Prof. Todd Zickler's group](http://www.eecs.harvard.edu/~zickler/Main/HomePage).
 
 When I am not studying/doing research, I usually work on iOS apps or self-contained software/hardware projects, many of which you can find either here or on my Github (@egrigokhan).
 
