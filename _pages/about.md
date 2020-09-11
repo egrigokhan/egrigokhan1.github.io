@@ -12,7 +12,7 @@ redirect_from:
 
 When I am not studying/doing research, I usually work on iOS apps or self-contained software/hardware projects, many of which you can find either here or on my Github (@egrigokhan).
 
-In the remaining time, I enjoy reading fiction, watching movies, sketching, attempting to play the guitar (emphasis on "attempting") and trying to learn the harmonica (emphasis on "trying").
+In the remaining time, I enjoy reading fiction, watching movies, sketching, attempting to play the guitar (emphasis on "attempting") and trying to learn the harmonica (emphasis on "trying").{: .notice}
 
 # Research Interests
 
