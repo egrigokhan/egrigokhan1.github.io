@@ -8,7 +8,7 @@ redirect_from:
   - /about.html
 ---
 # About Me
-Hey, I'm Gökhan (pronounced *ghoek-hun*)! I am a G1 student at Harvard University Department of Computer Science in Prof. Todd Zickler's group.
+Hey, I'm Gökhan (pronounced *ghoek-hun*)! I am a G1 student at Harvard University Department of Computer Science in [Prof. Todd Zickler's group](http://www.eecs.harvard.edu/~zickler/Main/HomePage).
 
 A data-driven personal website
 ======
