@@ -21,6 +21,6 @@ More Interesting Things on the Internet
 ======
 Thanks for having the entire internet at your disposal and still checking this page out, I'm flattered! But here are some more interesting pages you might want to check out in no particular order:
 - [Bob Dylan's Nobel Lecture in Literature from 2016, YouTube video](https://www.youtube.com/watch?v=6TlcPRlau2Q)
-- [@crazyiIIusions, Twitter page](https://twitter.com/crazyiIIusions)
+- [@crazyiIIusions, Twitter account](https://twitter.com/crazyiIIusions)
 - Third item
 - Fourth item
