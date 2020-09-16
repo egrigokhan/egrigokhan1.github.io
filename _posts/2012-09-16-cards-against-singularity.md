@@ -1,15 +1,12 @@
 ---
 title: 'Cards Against Singularity'
-date: 2012-08-14
+date: 2012-09-16
 permalink: /posts/2020/09/cards-against-singularity/
 tags:
   - project
   - web-app
   - GPT-3
 ---
-
-Cards Against Singularity
-======
 
 The year is 2076.
 
