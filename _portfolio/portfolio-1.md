@@ -1,6 +1,6 @@
 ---
-title: "Portfolio item number 1"
-excerpt: "Short description of portfolio item number 1<br/><img src='/images/500x300.png'>"
+title: "Murakami on Tap"
+excerpt: "<img src='/images/murakami_on_tap_logo.png'>"
 collection: portfolio
 ---
 
