@@ -1,0 +1,4 @@
+title	type	url_slug	venue	date	location	talk_url	description
+Talk With No Location	Talk	no-loc	Venue X	2020-01-01			A description here.
+Talk Blank Type		blank-type	Venue Y	2020-02-02	Loc Y		
+Talk Special Chars		special-talk	Venue & Rock	2020-03-03	Place O Mine		a & "b" 'c' desc.

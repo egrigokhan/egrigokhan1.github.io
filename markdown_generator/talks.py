@@ -9,20 +9,18 @@
 
 # In[1]:
 
-import pandas as pd
 import os
 
 
 # ## Data format
 # 
-# The TSV needs to have the following columns: title, type, url_slug, venue, date, location, talk_url, description, with a header at the top. Many of these fields can be blank, but the columns must be in the TSV.
+# The TSV needs to have the following columns: title, type, url_slug, venue, date, location, talk_url, description, with a header at the top. Many of these fields can be blank, but the columns must be in the TSV. 
 # 
 # - Fields that cannot be blank: `title`, `url_slug`, `date`. All else can be blank. `type` defaults to "Talk" 
 # - `date` must be formatted as YYYY-MM-DD.
 # - `url_slug` will be the descriptive part of the .md file and the permalink URL for the page about the paper. 
 #     - The .md file will be `YYYY-MM-DD-[url_slug].md` and the permalink will be `https://[yourdomain]/talks/YYYY-MM-DD-[url_slug]`
 #     - The combination of `url_slug` and `date` must be unique, as it will be the basis for your filenames
-# 
 
 
 # ## Import TSV
@@ -32,9 +30,6 @@ import os
 # I found it important to put this data in a tab-separated values format, because there are a lot of commas in this kind of data and comma-separated values can get messed up. However, you can modify the import statement, as pandas also has read_excel(), read_json(), and others.
 
 # In[3]:
-
-talks = pd.read_csv("talks.tsv", sep="\t", header=0)
-talks
 
 
 # ## Escape special characters
@@ -62,50 +57,65 @@ def html_escape(text):
 
 # In[5]:
 
-loc_dict = {}
+def generate_talk_md(date, url_slug, title, talk_type="", venue="",
+                     location="", talk_url="", description=""):
+    """Build the markdown filename and content for a single talk row.
 
-for row, item in talks.iterrows():
-    
-    md_filename = str(item.date) + "-" + item.url_slug + ".md"
-    html_filename = str(item.date) + "-" + item.url_slug 
-    year = item.date[:4]
-    
-    md = "---\ntitle: \""   + item.title + '"\n'
+    Mirrors the original inline loop body exactly. ``title``, ``url_slug`` and
+    ``date`` must have values; the rest may be blank. ``type`` defaults to
+    "Talk" when blank/short. Note that -- matching the original -- the YAML
+    ``date`` field is only emitted when a ``location`` is present, and
+    ``venue``/``location`` are *not* HTML-escaped (only ``description`` is).
+    Returns ``(md_filename, md)``.
+    """
+    md_filename = str(date) + "-" + url_slug + ".md"
+    html_filename = str(date) + "-" + url_slug 
+
+    md = "---\ntitle: \""   + title + '"\n'
     md += "collection: talks" + "\n"
-    
-    if len(str(item.type)) > 3:
-        md += 'type: "' + item.type + '"\n'
+
+    if len(str(talk_type)) > 3:
+        md += 'type: "' + talk_type + '"\n'
     else:
         md += 'type: "Talk"\n'
-    
+
     md += "permalink: /talks/" + html_filename + "\n"
-    
-    if len(str(item.venue)) > 3:
-        md += 'venue: "' + item.venue + '"\n'
-        
-    if len(str(item.location)) > 3:
-        md += "date: " + str(item.date) + "\n"
-    
-    if len(str(item.location)) > 3:
-        md += 'location: "' + str(item.location) + '"\n'
-           
+
+    if len(str(venue)) > 3:
+        md += 'venue: "' + venue + '"\n'
+
+    if len(str(location)) > 3:
+        md += "date: " + str(date) + "\n"
+
+    if len(str(location)) > 3:
+        md += 'location: "' + str(location) + '"\n'
+
     md += "---\n"
-    
-    
-    if len(str(item.talk_url)) > 3:
-        md += "\n[More information here](" + item.talk_url + ")\n" 
-        
-    
-    if len(str(item.description)) > 3:
-        md += "\n" + html_escape(item.description) + "\n"
-        
-        
+
+    if len(str(talk_url)) > 3:
+        md += "\n[More information here](" + talk_url + ")\n" 
+
+    if len(str(description)) > 3:
+        md += "\n" + html_escape(description) + "\n"
+
     md_filename = os.path.basename(md_filename)
-    #print(md)
-    
-    with open("../_talks/" + md_filename, 'w') as f:
-        f.write(md)
+
+    return md_filename, md
 
 
-# These files are in the talks directory, one directory below where we're working from.
+def main():
+    import pandas as pd
 
+    talks = pd.read_csv("talks.tsv", sep="\t", header=0)
+
+    for row, item in talks.iterrows():
+        md_filename, md = generate_talk_md(
+            item.date, item.url_slug, item.title, item.type, item.venue,
+            item.location, item.talk_url, item.description)
+
+        with open("../_talks/" + md_filename, 'w') as f:
+            f.write(md)
+
+
+if __name__ == "__main__":
+    main()

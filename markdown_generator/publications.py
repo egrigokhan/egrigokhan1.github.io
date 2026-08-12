@@ -23,7 +23,7 @@
 
 # In[2]:
 
-import pandas as pd
+import os
 
 
 # ## Import TSV
@@ -31,11 +31,6 @@ import pandas as pd
 # Pandas makes this easy with the read_csv function. We are using a TSV, so we specify the separator as a tab, or `\t`.
 # 
 # I found it important to put this data in a tab-separated values format, because there are a lot of commas in this kind of data and comma-separated values can get messed up. However, you can modify the import statement, as pandas also has read_excel(), read_json(), and others.
-
-# In[3]:
-
-publications = pd.read_csv("publications.tsv", sep="\t", header=0)
-publications
 
 
 # ## Escape special characters
@@ -61,48 +56,69 @@ def html_escape(text):
 
 # In[5]:
 
-import os
-for row, item in publications.iterrows():
-    
-    md_filename = str(item.pub_date) + "-" + item.url_slug + ".md"
-    html_filename = str(item.pub_date) + "-" + item.url_slug
-    year = item.pub_date[:4]
-    
+def generate_publication_md(pub_date, url_slug, title, venue, citation,
+                             excerpt="", paper_url=""):
+    """Build the markdown filename and content for a single publication row.
+
+    Mirrors the original inline loop body exactly. ``excerpt`` and
+    ``paper_url`` may be blank; the others must have values. ``title`` and the
+    recommended-citation line are *not* escaped (matching the original), while
+    ``venue``, ``citation`` and ``excerpt`` are HTML-escaped for YAML/HTML
+    safety. Returns ``(md_filename, md)``.
+    """
+    md_filename = str(pub_date) + "-" + url_slug + ".md"
+    html_filename = str(pub_date) + "-" + url_slug
+
     ## YAML variables
-    
-    md = "---\ntitle: \""   + item.title + '"\n'
-    
+
+    md = "---\ntitle: \""   + title + '"\n'
+
     md += """collection: publications"""
-    
+
     md += """\npermalink: /publication/""" + html_filename
-    
-    if len(str(item.excerpt)) > 5:
-        md += "\nexcerpt: '" + html_escape(item.excerpt) + "'"
-    
-    md += "\ndate: " + str(item.pub_date) 
-    
-    md += "\nvenue: '" + html_escape(item.venue) + "'"
-    
-    if len(str(item.paper_url)) > 5:
-        md += "\npaperurl: '" + item.paper_url + "'"
-    
-    md += "\ncitation: '" + html_escape(item.citation) + "'"
-    
+
+    if len(str(excerpt)) > 5:
+        md += "\nexcerpt: '" + html_escape(excerpt) + "'"
+
+    md += "\ndate: " + str(pub_date) 
+
+    md += "\nvenue: '" + html_escape(venue) + "'"
+
+    if len(str(paper_url)) > 5:
+        md += "\npaperurl: '" + paper_url + "'"
+
+    md += "\ncitation: '" + html_escape(citation) + "'"
+
     md += "\n---"
-    
+
     ## Markdown description for individual page
-    
-    if len(str(item.paper_url)) > 5:
-        md += "\n\n<a href='" + item.paper_url + "'>Download paper here</a>\n" 
-        
-    if len(str(item.excerpt)) > 5:
-        md += "\n" + html_escape(item.excerpt) + "\n"
-        
-    md += "\nRecommended citation: " + item.citation
-    
+
+    if len(str(paper_url)) > 5:
+        md += "\n\n<a href='" + paper_url + "'>Download paper here</a>\n" 
+
+    if len(str(excerpt)) > 5:
+        md += "\n" + html_escape(excerpt) + "\n"
+
+    md += "\nRecommended citation: " + citation
+
     md_filename = os.path.basename(md_filename)
-       
-    with open("../_publications/" + md_filename, 'w') as f:
-        f.write(md)
+
+    return md_filename, md
 
 
+def main():
+    import pandas as pd
+
+    publications = pd.read_csv("publications.tsv", sep="\t", header=0)
+
+    for row, item in publications.iterrows():
+        md_filename, md = generate_publication_md(
+            item.pub_date, item.url_slug, item.title, item.venue,
+            item.citation, item.excerpt, item.paper_url)
+
+        with open("../_publications/" + md_filename, 'w') as f:
+            f.write(md)
+
+
+if __name__ == "__main__":
+    main()
